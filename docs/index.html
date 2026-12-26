@@ -3,57 +3,67 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#063f3a">
 <title>SmartTrip — Budget-Based Travel Planner</title>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<header>
-  <h1>✈️ SmartTrip</h1>
-  <p>Budget-Based Travel Planner — tell us your budget, we plan the trip.</p>
+<header class="hero">
+  <div class="hero-art" aria-hidden="true"><span class="sun"></span><span class="hill hill-a"></span><span class="hill hill-b"></span><span class="hero-emoji e1">✈️</span><span class="hero-emoji e2">🏔️</span><span class="hero-emoji e3">🌴</span><span class="hero-emoji e4">🧳</span></div>
+  <div class="hero-inner">
+    <div class="brand"><span class="brand-mark">🧭</span> SmartTrip</div>
+    <h1>Tell your budget.<br>Get the full trip plan.</h1>
+    <p>People, place, days and budget — SmartTrip finds the stay, food, places and transport that fit your money.</p>
+    <div class="hero-chips"><span>🏨 Stay</span><span>🍴 Food</span><span>📍 Places</span><span>🚌 Transport</span></div>
+  </div>
 </header>
 
 <main>
-  <section class="card">
-    <h2>Plan your trip</h2>
+  <section class="card form-card">
+    <div class="card-head"><div><h2>Plan your trip</h2><p class="muted">Kahan se, kahan tak — bas details bharo.</p></div><span class="try-chip">Try: 4 people · Udaipur · ₹20,000</span></div>
     <form id="trip-form">
-      <label>Kahan se ja rahe ho? (Starting city)
-        <select id="from"></select>
-      </label>
-      <label id="from-custom-wrap" class="hidden">Your city name
+      <div class="route-fields">
+        <label><span class="label">🟢 Kahan se ja rahe ho? <small>Starting city</small></span>
+          <select id="from"></select>
+        </label>
+        <div class="route-dot" aria-hidden="true">⇅</div>
+        <label><span class="label">📍 Kahan jana hai? <small>Destination</small></span>
+          <select id="to"></select>
+        </label>
+      </div>
+      <label id="from-custom-wrap" class="hidden"><span class="label">Your city name</span>
         <input id="from-custom" type="text" placeholder="e.g. Neemuch">
       </label>
-      <label>Kahan jana hai? (Destination)
-        <select id="to"></select>
-      </label>
-      <label id="to-custom-wrap" class="hidden">Destination name
+      <label id="to-custom-wrap" class="hidden"><span class="label">Destination name</span>
         <input id="to-custom" type="text" placeholder="e.g. Mount Abu">
       </label>
-      <label id="distance-wrap" class="hidden">Approx distance one way (km)
+      <label id="distance-wrap" class="hidden"><span class="label">Approx distance one way (km)</span>
         <input id="distance" type="number" min="0" value="300">
       </label>
       <div class="row">
-        <label>People <input id="people" type="number" min="1" max="50" value="4"></label>
-        <label>Days <input id="days" type="number" min="1" max="30" value="3"></label>
+        <label><span class="label">👥 People</span><input id="people" type="number" min="1" max="50" value="4"></label>
+        <label><span class="label">📅 Days</span><input id="days" type="number" min="1" max="30" value="3"></label>
       </div>
       <div class="row">
-        <label>Total budget (₹) <input id="budget" type="number" min="0" step="500" value="20000"></label>
-        <label>Travel by
+        <label><span class="label">💰 Total budget (₹)</span><input id="budget" type="number" min="0" step="500" value="20000"></label>
+        <label><span class="label">🚍 Travel by</span>
           <select id="mode">
-            <option value="bus">Bus</option>
-            <option value="train">Train</option>
-            <option value="car">Car</option>
-            <option value="flight">Flight</option>
+            <option value="bus">🚌 Bus</option>
+            <option value="train">🚆 Train</option>
+            <option value="car">🚗 Car</option>
+            <option value="flight">✈️ Flight</option>
           </select>
         </label>
       </div>
-      <button type="submit">Make my plan</button>
+      <button class="primary" type="submit">Make my plan ✨</button>
+      <p class="form-note">Budget kam ho toh app khud sasta stay, khana aur plan adjust kar dega.</p>
     </form>
   </section>
 
-  <section id="result" class="card hidden"></section>
+  <section id="result" class="card result-card hidden"></section>
 
   <section class="card">
-    <h2>Saved plans</h2>
+    <div class="card-head"><div><h2>💾 Saved plans</h2><p class="muted">Tap a plan to open it again.</p></div></div>
     <div id="saved"><p class="muted">No saved plans yet.</p></div>
   </section>
 </main>
