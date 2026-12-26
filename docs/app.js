@@ -5,27 +5,35 @@ const $ = id => document.getElementById(id);
 const inr = n => "₹" + Number(n).toLocaleString("en-IN");
 let currentInput = null;
 
-function fillSelect(el, items) {
-  el.innerHTML = items.map(c => `<option>${c}</option>`).join("") + `<option value="__custom">Other city…</option>`;
+const ALL_CITIES = [...new Set([...START_CITIES, ...DEST_LIST])];
+function fillDatalist(el, items) {
+  el.innerHTML = items.map(c => `<option value="${c}"></option>`).join("");
 }
-fillSelect($("from"), START_CITIES);
-fillSelect($("to"), DEST_LIST);
-$("to").value = "Udaipur";
+fillDatalist($("from-cities"), ALL_CITIES);
+fillDatalist($("to-cities"), [...DEST_LIST, ...START_CITIES.filter(c => !DEST_LIST.includes(c))]);
 
-function syncCustom() {
-  const fromCustom = $("from").value === "__custom";
-  const toCustom = $("to").value === "__custom";
-  $("from-custom-wrap").classList.toggle("hidden", !fromCustom);
-  $("to-custom-wrap").classList.toggle("hidden", !toCustom);
-  $("distance-wrap").classList.toggle("hidden", !(fromCustom || toCustom));
+// Typed city ko known naam se match karo (jaora -> Jaora), warna jaisa likha waisa.
+function normalizeCity(name) {
+  const t = String(name || "").trim();
+  return ALL_CITIES.find(c => c.toLowerCase() === t.toLowerCase()) || t;
 }
-$("from").addEventListener("change", syncCustom);
-$("to").addEventListener("change", syncCustom);
+function isKnownCity(name) {
+  return ALL_CITIES.some(c => c.toLowerCase() === String(name || "").trim().toLowerCase());
+}
+
+// Dono sheher known hon toh distance khud nikalta hai; koi ek naya ho toh distance wala box dikhao.
+function syncCustom() {
+  const bothKnown = isKnownCity($("from").value) && isKnownCity($("to").value);
+  $("distance-wrap").classList.toggle("hidden", bothKnown);
+}
+$("from").addEventListener("input", syncCustom);
+$("to").addEventListener("input", syncCustom);
+syncCustom();
 
 function readInput() {
   return {
-    from: $("from").value === "__custom" ? $("from-custom").value.trim() : $("from").value,
-    to: $("to").value === "__custom" ? $("to-custom").value.trim() : $("to").value,
+    from: normalizeCity($("from").value) || "Jaora",
+    to: normalizeCity($("to").value) || "Udaipur",
     distanceKm: parseInt($("distance").value) || 300,
     people: parseInt($("people").value) || 1,
     days: parseInt($("days").value) || 1,

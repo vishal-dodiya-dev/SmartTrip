@@ -23,20 +23,16 @@
     <div class="card-head"><div><h2>Plan your trip</h2><p class="muted">Kahan se, kahan tak — bas details bharo.</p></div><span class="try-chip">Try: 4 people · Udaipur · ₹20,000</span></div>
     <form id="trip-form">
       <div class="route-fields">
-        <label><span class="label">🟢 Kahan se ja rahe ho? <small>Starting city</small></span>
-          <select id="from"></select>
+        <label><span class="label">🟢 Kahan se ja rahe ho? <small>Starting city — type karo</small></span>
+          <input id="from" type="text" list="from-cities" value="Jaora" placeholder="Apna sheher likho, e.g. Jaora" autocomplete="off">
+          <datalist id="from-cities"></datalist>
         </label>
         <div class="route-dot" aria-hidden="true">⇅</div>
-        <label><span class="label">📍 Kahan jana hai? <small>Destination</small></span>
-          <select id="to"></select>
+        <label><span class="label">📍 Kahan jana hai? <small>Destination — type karo</small></span>
+          <input id="to" type="text" list="to-cities" value="Udaipur" placeholder="Kahan jana hai likho, e.g. Udaipur" autocomplete="off">
+          <datalist id="to-cities"></datalist>
         </label>
       </div>
-      <label id="from-custom-wrap" class="hidden"><span class="label">Your city name</span>
-        <input id="from-custom" type="text" placeholder="e.g. Neemuch">
-      </label>
-      <label id="to-custom-wrap" class="hidden"><span class="label">Destination name</span>
-        <input id="to-custom" type="text" placeholder="e.g. Mount Abu">
-      </label>
       <label id="distance-wrap" class="hidden"><span class="label">Approx distance one way (km)</span>
         <input id="distance" type="number" min="0" value="300">
       </label>
