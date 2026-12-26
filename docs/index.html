@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SmartTrip — Budget-Based Travel Planner</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <h1>✈️ SmartTrip</h1>
+  <p>Budget-Based Travel Planner — tell us your budget, we plan the trip.</p>
+</header>
+
+<main>
+  <section class="card">
+    <h2>Plan your trip</h2>
+    <form id="trip-form">
+      <label>Kahan se ja rahe ho? (Starting city)
+        <select id="from"></select>
+      </label>
+      <label id="from-custom-wrap" class="hidden">Your city name
+        <input id="from-custom" type="text" placeholder="e.g. Neemuch">
+      </label>
+      <label>Kahan jana hai? (Destination)
+        <select id="to"></select>
+      </label>
+      <label id="to-custom-wrap" class="hidden">Destination name
+        <input id="to-custom" type="text" placeholder="e.g. Mount Abu">
+      </label>
+      <label id="distance-wrap" class="hidden">Approx distance one way (km)
+        <input id="distance" type="number" min="0" value="300">
+      </label>
+      <div class="row">
+        <label>People <input id="people" type="number" min="1" max="50" value="4"></label>
+        <label>Days <input id="days" type="number" min="1" max="30" value="3"></label>
+      </div>
+      <div class="row">
+        <label>Total budget (₹) <input id="budget" type="number" min="0" step="500" value="20000"></label>
+        <label>Travel by
+          <select id="mode">
+            <option value="bus">Bus</option>
+            <option value="train">Train</option>
+            <option value="car">Car</option>
+            <option value="flight">Flight</option>
+          </select>
+        </label>
+      </div>
+      <button type="submit">Make my plan</button>
+    </form>
+  </section>
+
+  <section id="result" class="card hidden"></section>
+
+  <section class="card">
+    <h2>Saved plans</h2>
+    <div id="saved"><p class="muted">No saved plans yet.</p></div>
+  </section>
+</main>
+
+<footer>Built by Vishal Dodiya · Prices are estimates only.<br>Live demo version - plans save in your browser. Full version with SQLite database is in the GitHub repo.</footer>
+<script src="planner.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

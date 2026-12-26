@@ -1,0 +1,27 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background: #f2f6fb; color: #17304d; }
+header { background: linear-gradient(135deg, #0b5fa5, #0aa37e); color: #fff; padding: 28px 18px; text-align: center; }
+header h1 { margin: 0; font-size: 2rem; }
+header p { margin: 6px 0 0; opacity: .92; }
+main { max-width: 760px; margin: 18px auto; padding: 0 14px 30px; display: grid; gap: 16px; }
+.card { background: #fff; border-radius: 14px; padding: 18px; box-shadow: 0 2px 10px rgba(10,50,90,.08); }
+h2 { margin-top: 0; font-size: 1.15rem; }
+label { display: block; font-size: .9rem; font-weight: 600; margin: 12px 0; }
+input, select { width: 100%; margin-top: 5px; padding: 11px; border: 1px solid #c8d6e5; border-radius: 9px; font-size: 1rem; background: #fff; }
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+button { width: 100%; padding: 13px; border: 0; border-radius: 10px; background: #0b5fa5; color: #fff; font-size: 1rem; font-weight: 700; cursor: pointer; }
+button.secondary { background: #e7f0f8; color: #0b5fa5; margin-top: 10px; }
+button.danger { width: auto; padding: 6px 12px; background: #fdecec; color: #b3261e; font-size: .85rem; }
+.hidden { display: none; }
+.muted { color: #5b7186; }
+.route { font-size: 1.1rem; font-weight: 700; }
+.badge { display: inline-block; background: #e6f4ee; color: #067647; border-radius: 999px; padding: 3px 10px; font-size: .8rem; font-weight: 700; }
+.badge.bad { background: #fdecec; color: #b3261e; }
+table { width: 100%; border-collapse: collapse; margin: 10px 0; }
+td, th { padding: 8px 6px; border-bottom: 1px solid #e3ebf3; text-align: left; font-size: .95rem; }
+td:last-child, th:last-child { text-align: right; white-space: nowrap; }
+tr.total td { font-weight: 800; border-top: 2px solid #0b5fa5; }
+ul { padding-left: 18px; }
+.saved-item { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid #e3ebf3; cursor: pointer; }
+footer { text-align: center; color: #5b7186; padding: 18px; font-size: .9rem; }
+@media (max-width: 520px) { .row { grid-template-columns: 1fr; } }
